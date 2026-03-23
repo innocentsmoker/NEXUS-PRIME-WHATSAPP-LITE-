@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>WhatsApp Business Hub | INNOCENT TECH - Defence Division</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Chart.js for analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a1428 0%, #03050c 100%);
+            font-family: 'Inter', 'Segoe UI', 'Poppins', system-ui, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Defence Color Scheme */
+        :root {
+            --defence-gold: #d4af37;
+            --defence-gold-dark: #b8941f;
+            --defence-green: #2e8b57;
+            --defence-green-bright: #3cb371;
+            --defence-yellow: #ffd700;
+            --defence-blue: #1e3a8a;
+            --defence-blue-electric: #3b82f6;
+            --defence-dark: #0a0f1c;
+            --defence-card-bg: rgba(8, 14, 26, 0.85);
+        }
+
+        /* Navigation Bar */
+        .nav-bar {
+            background: rgba(2, 6, 18, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--defence-gold);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-area i {
+            font-size: 2rem;
+            color: var(--defence-gold);
+            filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.5));
+        }
+
+        .logo-area h1 {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--defence-gold), var(--defence-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+
+        .logo-area p {
+            font-size: 0.7rem;
+            color: var(--defence-green-bright);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #eef5ff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a:hover {
+            color: var(--defence-gold);
+            transform: translateY(-2px);
+        }
+
+        .owner-badge {
+            background: linear-gradient(135deg, var(--defence-gold), var(--defence-green));
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #0a0f1c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Main Container */
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--defence-card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+            border-color: var(--defence-gold);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            color: var(--defence-gold);
+            margin-bottom: 1rem;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--defence-yellow);
+        }
+
+        .stat-label {
+            color: #9aaec9;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        /* Main Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--defence-card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(59, 179, 113, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--defence-gold);
+        }
+
+        .card-header h2 {
+            color: var(--defence-yellow);
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Message List */
+        .message-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .message-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: background 0.2s;
+        }
+
+        .message-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--defence-gold), var(--defence-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #0a0f1c;
+        }
+
+        .message-content {
+            flex: 1;
+        }
+
+        .message-sender {
+            font-weight: 700;
+            color: var(--defence-yellow);
+        }
+
+        .message-text {
+            color: #eef5ff;
+            margin-top: 4px;
+            font-size: 0.9rem;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            color: #7f9fcf;
+        }
+
+        .reply-btn {
+            background: rgba(46, 139, 87, 0.3);
+            border: 1px solid var(--defence-green);
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--defence-yellow);
+            font-size: 0.75rem;
+            transition: 0.2s;
+        }
+
+        .reply-btn:hover {
+            background: var(--defence-green);
+            color: white;
+        }
+
+        /* Send Message Area */
+        .send-area {
+            margin-top: 1rem;
+        }
+
+        .message-input-group {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .message-input-group input, 
+        .message-input-group select,
+        .message-input-group textarea {
+            flex: 1;
+            background: rgba(20, 30, 50, 0.9);
+            border: 1px solid var(--defence-gold);
+            border-radius: 12px;
+            padding: 12px;
+            color: white;
+            font-family: inherit;
+            resize: none;
+        }
+
+        .message-input-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, var(--defence-gold), var(--defence-green));
+            border: none;
+            padding: 0 24px;
+            border-radius: 12px;
+            color: #0a0f1c;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Analytics Section */
+        .analytics-section {
+            margin-top: 1.5rem;
+        }
+
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+
+        /* API Settings */
+        .api-settings {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .api-key-input {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .api-key-input input {
+            flex: 1;
+            background: rgba(20, 30, 50, 0.9);
+            border: 1px solid var(--defence-gold);
+            border-radius: 8px;
+            padding: 10px;
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(2, 6, 18, 0.95);
+            padding: 1.5rem;
+            text-align: center;
+            border-top: 1px solid var(--defence-gold);
+            margin-top: 2rem;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0f1c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--defence-gold);
+            border-radius: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                padding: 1rem;
+            }
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-bar {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        .status-badge {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #2ecc71;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<div class="nav-bar">
+    <div class="logo-area">
+        <i class="fab fa-whatsapp"></i>
+        <div>
+            <h1>WhatsApp Business Hub</h1>
+            <p>by INNOCENT TECH • Defence Division</p>
+        </div>
+    </div>
+    <div class="nav-links">
+        <a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="#"><i class="fas fa-comments"></i> Messages</a>
+        <a href="#"><i class="fas fa-chart-line"></i> Analytics</a>
+        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+        <div class="owner-badge">
+            <i class="fas fa-crown"></i> Owner: INNOCENT TECH
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-container">
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fab fa-whatsapp"></i></div>
+            <div class="stat-value" id="totalMessages">1,247</div>
+            <div class="stat-label">Total Messages</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-value" id="activeChats">89</div>
+            <div class="stat-label">Active Chats</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-clock"></i></div>
+            <div class="stat-value" id="responseRate">94<span style="font-size:1rem">%</span></div>
+            <div class="stat-label">Response Rate</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="stat-value" id="avgResponse">2.4<span style="font-size:1rem">min</span></div>
+            <div class="stat-label">Avg Response Time</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-grid">
+        <!-- Messages Panel -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-comments"></i> Recent Conversations</h2>
+                <span class="status-badge"></span><span style="font-size:0.75rem">Live API Connected</span>
+            </div>
+            <div class="message-list" id="messageList">
+                <!-- Messages will be populated dynamically -->
+            </div>
+            <div class="api-settings">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span><i class="fas fa-plug"></i> WhatsApp Business API Status</span>
+                    <span style="color: var(--defence-green-bright);"><i class="fas fa-check-circle"></i> Connected (Demo Mode)</span>
+                </div>
+                <div class="api-key-input">
+                    <input type="text" id="apiKey" placeholder="Enter WhatsApp Business API Key (Meta/Twilio)" value="DEMO_MODE_ACTIVE">
+                    <button class="reply-btn" onclick="connectAPI()" style="background: var(--defence-gold); color:#0a0f1c;">Connect</button>
+                </div>
+                <small style="color:#7f9fcf;"><i class="fas fa-info-circle"></i> For production: Use Meta Business API or Twilio WhatsApp API</small>
+            </div>
+        </div>
+
+        <!-- Send Message Panel -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-paper-plane"></i> Send WhatsApp Message</h2>
+                <i class="fas fa-shield-alt" style="color: var(--defence-gold);"></i>
+            </div>
+            <div class="send-area">
+                <div class="message-input-group">
+                    <select id="recipientType" style="width: 120px;">
+                        <option value="individual">Individual</option>
+                        <option value="broadcast">Broadcast</option>
+                    </select>
+                    <input type="text" id="phoneNumber" placeholder="Phone number with country code (e.g., +254751833703)">
+                </div>
+                <div class="message-input-group">
+                    <textarea id="messageText" placeholder="Type your message here..."></textarea>
+                </div>
+                <div class="message-input-group">
+                    <button class="send-btn" onclick="sendMessage()"><i class="fab fa-whatsapp"></i> Send Message</button>
+                    <button class="reply-btn" onclick="scheduleMessage()"><i class="fas fa-clock"></i> Schedule</button>
+                </div>
+                <div id="sendStatus" style="margin-top: 10px; font-size:0.8rem; color: var(--defence-yellow);"></div>
+            </div>
+            
+            <!-- Template Messages -->
+            <div style="margin-top: 1.5rem;">
+                <h3 style="color: var(--defence-gold); font-size:0.9rem; margin-bottom: 0.5rem;"><i class="fas fa-file-alt"></i> Quick Templates</h3>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button class="reply-btn" onclick="useTemplate('welcome')">Welcome Message</button>
+                    <button class="reply-btn" onclick="useTemplate('support')">Tech Support</button>
+                    <button class="reply-btn" onclick="useTemplate('thankyou')">Thank You</button>
+                    <button class="reply-btn" onclick="useTemplate('followup')">Follow-up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Section -->
+    <div class="card analytics-section">
+        <div class="card-header">
+            <h2><i class="fas fa-chart-bar"></i> Message Analytics</h2>
+            <i class="fas fa-defence-gold"></i>
+        </div>
+        <div class="chart-container">
+            <canvas id="messageChart"></canvas>
+        </div>
+        <div style="display: flex; justify-content: space-around; margin-top: 1rem; flex-wrap: wrap; gap: 1rem;">
+            <div><i class="fas fa-envelope" style="color: var(--defence-gold);"></i> Sent: 847</div>
+            <div><i class="fas fa-inbox" style="color: var(--defence-green-bright);"></i> Received: 400</div>
+            <div><i class="fas fa-users" style="color: var(--defence-yellow);"></i> Active Users: 156</div>
+            <div><i class="fas fa-chart-line" style="color: #3b82f6;"></i> Engagement: 78%</div>
+        </div>
+    </div>
+
+    <!-- Owner & Support Info -->
+    <div class="card" style="margin-top: 1rem;">
+        <div class="card-header">
+            <h2><i class="fas fa-headset"></i> Owner & Support Information</h2>
+            <i class="fas fa-crown" style="color: var(--defence-gold);"></i>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between;">
+            <div>
+                <p><i class="fab fa-whatsapp" style="color: #25D366;"></i> <strong>Owner WhatsApp:</strong> +254 751 833 703</p>
+                <p><i class="fab fa-instagram" style="color: #E4405F;"></i> <strong>Instagram:</strong> @sam_ster9</p>
+                <p><i class="fas fa-envelope"></i> <strong>Email:</strong> innocenttech@defence.com</p>
+            </div>
+            <div>
+                <p><i class="fas fa-shield-alt"></i> <strong>Business Hours:</strong> 24/7 Support</p>
+                <p><i class="fas fa-globe"></i> <strong>API Status:</strong> <span style="color: var(--defence-green-bright);">Active (Demo)</span></p>
+                <p><i class="fas fa-code-branch"></i> <strong>Version:</strong> Defence Business v2.0</p>
+            </div>
+            <div>
+                <button class="reply-btn" onclick="window.open('https://wa.me/254751833703', '_blank')" style="background: #25D366; color: white; padding: 10px 20px;">
+                    <i class="fab fa-whatsapp"></i> Contact Owner Directly
+                </button>
+                <button class="reply-btn" onclick="window.open('https://www.instagram.com/sam_ster9', '_blank')" style="background: #E4405F; color: white; margin-left: 10px;">
+                    <i class="fab fa-instagram"></i> Instagram
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>© 2024 INNOCENT TECH - WhatsApp Business Integration Hub | Defence Edition</p>
+    <p style="font-size: 0.7rem; margin-top: 0.5rem;"><i class="fas fa-shield-hawk"></i> Powered by WhatsApp Business API | Secure & Encrypted</p>
+</div>
+
+<script>
+    // Sample message data
+    let messages = [
+        { id: 1, sender: "+254712345678", name: "Tech Client", message: "Hello, I need support with the calculator app", time: "10:32 AM", avatar: "TC", replied: false },
+        { id: 2, sender: "+254723456789", name: "Defence User", message: "The AI assistant is working great!", time: "09:15 AM", avatar: "DU", replied: false },
+        { id: 3, sender: "+254734567890", name: "Support Requester", message: "How do I connect WhatsApp API?", time: "Yesterday", avatar: "SR", replied: true },
+        { id: 4, sender: "+254745678901", name: "Business Partner", message: "Thanks for the quick response!", time: "Yesterday", avatar: "BP", replied: false }
+    ];
+
+    // Populate messages
+    function loadMessages() {
+        const messageList = document.getElementById('messageList');
+        messageList.innerHTML = '';
+        messages.forEach(msg => {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message-item';
+            messageDiv.innerHTML = `
+                <div class="avatar">${msg.avatar}</div>
+                <div class="message-content">
+                    <div class="message-sender">${msg.name} <span class="message-time">${msg.time}</span></div>
+                    <div class="message-text">${msg.message}</div>
+                    <div style="margin-top: 8px;">
+                        <button class="reply-btn" onclick="quickReply('${msg.sender}')"><i class="fas fa-reply"></i> Reply</button>
+                    </div>
+                </div>
+            `;
+            messageList.appendChild(messageDiv);
+        });
+    }
+
+    // Quick reply function
+    function quickReply(phoneNumber) {
+        document.getElementById('phoneNumber').value = phoneNumber;
+        document.getElementById('messageText').focus();
+        document.getElementById('sendStatus').innerHTML = '<i class="fas fa-check"></i> Ready to reply to ' + phoneNumber;
+        setTimeout(() => {
+            document.getElementById('sendStatus').innerHTML = '';
+        }, 3000);
+    }
+
+    // Send message function (simulated API call)
+    function sendMessage() {
+        const phone = document.getElementById('phoneNumber').value;
+        const message = document.getElementById('messageText').value;
+        const recipientType = document.getElementById('recipientType').value;
+        
+        if (!phone || !message) {
+            document.getElementById('sendStatus').innerHTML = '<i class="fas fa-exclamation-triangle"></i> Please enter phone number and message';
+            return;
+        }
+
+        document.getElementById('sendStatus').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending message...';
+        
+        // Simulate API call
+        setTimeout(() => {
+            document.getElementById('sendStatus').innerHTML = '<i class="fas fa-check-circle"></i> Message sent successfully to ' + phone;
+            document.getElementById('messageText').value = '';
+            
+            // Add to recent messages
+            messages.unshift({
+                id: messages.length + 1,
+                sender: phone,
+                name: phone.slice(-6),
+                message: message.substring(0, 50) + (message.length > 50 ? '...' : ''),
+                time: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}),
+                avatar: phone.slice(-2),
+                replied: false
+            });
+            loadMessages();
+            
+            // Update stats
+            updateStats();
+            
+            setTimeout(() => {
+                document.getElementById('sendStatus').innerHTML = '';
+            }, 3000);
+        }, 1000);
+    }
+
+    // Schedule message
+    function scheduleMessage() {
+        const phone = document.getElementById('phoneNumber').value;
+        const message = document.getElementById('messageText').value;
+        
+        if (!phone || !message) {
+            alert('Please enter phone number and message to schedule');
+            return;
+        }
+        
+        alert('⏰ Message scheduled! (Demo: Will be sent at your selected time)\nIn production with WhatsApp Business API, you can set actual scheduling.');
+    }
+
+    // Use template messages
+    function useTemplate(type) {
+        const templates = {
+            welcome: "Welcome to INNOCENT TECH! 🛡️ How can we assist you with our defence-grade solutions today?",
+            support: "Hello! This is INNOCENT TECH Support. How can I help you with technical assistance?",
+            thankyou: "Thank you for contacting INNOCENT TECH! Your satisfaction is our priority. 🇰🇪",
+            followup: "Following up on your previous inquiry. Is there anything else we can help you with?"
+        };
+        document.getElementById('messageText').value = templates[type] || templates.welcome;
+    }
+
+    // Connect API (demo)
+    function connectAPI() {
+        const apiKey = document.getElementById('apiKey').value;
+        if (apiKey && apiKey !== 'DEMO_MODE_ACTIVE') {
+            alert('✅ API Key saved! In production, this would connect to WhatsApp Business API via Meta/Twilio.\n\nNote: To use actual WhatsApp Business API, you need:\n1. Meta Business Account\n2. WhatsApp Business API access\n3. Valid phone number ID');
+        } else {
+            alert('🔧 Demo Mode Active\n\nTo connect real WhatsApp Business API:\n1. Sign up at developers.facebook.com\n2. Get WhatsApp Business Account\n3. Obtain API credentials\n4. Enter them above');
+        }
+    }
+
+    // Update stats dynamically
+    function updateStats() {
+        const totalMsg = messages.length * 50 + Math.floor(Math.random() * 100);
+        document.getElementById('totalMessages').innerHTML = totalMsg.toLocaleString();
+        document.getElementById('activeChats').innerHTML = Math.floor(Math.random() * 50) + 70;
+        document.getElementById('responseRate').innerHTML = Math.floor(Math.random() * 10) + 88 + '<span style="font-size:1rem">%</span>';
+        document.getElementById('avgResponse').innerHTML = (Math.random() * 3 + 1.5).toFixed(1) + '<span style="font-size:1rem">min</span>';
+    }
+
+    // Initialize chart
+    let messageChart;
+    function initChart() {
+        const ctx = document.getElementById('messageChart').getContext('2d');
+        messageChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Messages Sent',
+                    data: [65, 78, 82, 91, 104, 86, 72],
+                    borderColor: '#d4af37',
+                    backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }, {
+                    label: 'Messages Received',
+                    data: [45, 58, 62, 71, 84, 66, 52],
+                    borderColor: '#3cb371',
+                    backgroundColor: 'rgba(60, 179, 113, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#eef5ff'
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        ticks: { color: '#eef5ff' },
+                        grid: { color: 'rgba(212, 175, 55, 0.1)' }
+                    },
+                    x: {
+                        ticks: { color: '#eef5ff' },
+                        grid: { color: 'rgba(212, 175, 55, 0.1)' }
+                    }
+                }
+            }
+        });
+    }
+
+    // Auto-refresh messages simulation
+    setInterval(() => {
+        if (Math.random() > 0.7) {
+            const newMsg = {
+                id: messages.length + 1,
+                sender: "+2547" + Math.floor(Math.random() * 90000000),
+                name: "New User",
+                message: "Hello! I need assistance with the WhatsApp integration.",
+                time: "Just now",
+                avatar: "NU",
+                replied: false
+            };
+            messages.unshift(newMsg);
+            loadMessages();
+            updateStats();
+        }
+    }, 15000);
+
+    // Initialize
+    loadMessages();
+    initChart();
+    updateStats();
+
+    // Display owner info in console
+    console.log("%c⚡ INNOCENT TECH WhatsApp Business Hub | Owner: +254751833703 | Instagram: @sam_ster9", "color: #d4af37; font-size: 16px; font-weight: bold;");
+</script>
+</body>
+</html>
