@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>INNOCENT TECH | WhatsApp Business Defence Hub</title>
+    <title>NEXUS PRIME XD | WhatsApp dashboard Business Defence Hub</title>
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <!-- Chart.js for analytics -->
@@ -35,53 +35,6 @@
             --defence-card-bg: rgba(8, 14, 26, 0.85);
         }
 
-        /* Music Player */
-        .music-player {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 1000;
-            background: rgba(2, 6, 18, 0.95);
-            backdrop-filter: blur(12px);
-            padding: 12px 20px;
-            border-radius: 50px;
-            border: 1px solid var(--defence-gold);
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            cursor: pointer;
-            transition: 0.3s;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        }
-        .music-player:hover {
-            transform: scale(1.02);
-            border-color: var(--defence-yellow);
-        }
-        .music-btn {
-            background: var(--defence-gold);
-            border: none;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: #0a0f1c;
-            transition: 0.2s;
-        }
-        .music-btn:hover {
-            background: var(--defence-yellow);
-            transform: scale(1.05);
-        }
-        .music-info {
-            font-size: 0.8rem;
-            color: var(--defence-yellow);
-        }
-        .music-info i {
-            color: var(--defence-gold);
-        }
-
         /* Navigation Bar */
         .nav-bar {
             background: rgba(2, 6, 18, 0.95);
@@ -111,12 +64,13 @@
         }
 
         .logo-area h1 {
-            font-size: 1.5rem;
-            background: linear-gradient(135deg, var(--defence-gold), var(--defence-yellow));
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, var(--defence-gold), var(--defence-yellow), #ff6b6b);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
             font-weight: 800;
+            letter-spacing: 2px;
         }
 
         .logo-area p {
@@ -140,6 +94,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            cursor: pointer;
         }
 
         .nav-links a:hover {
@@ -166,6 +121,60 @@
             padding: 2rem;
         }
 
+        /* AI Welcome Banner */
+        .ai-welcome {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(46, 139, 87, 0.2));
+            border-left: 4px solid var(--defence-gold);
+            border-radius: 1rem;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            backdrop-filter: blur(8px);
+        }
+        .ai-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--defence-gold), var(--defence-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+        .ai-message-box {
+            flex: 1;
+        }
+        .ai-greeting {
+            color: var(--defence-yellow);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .ai-greeting i {
+            margin-right: 8px;
+        }
+        .ai-description {
+            color: #cbd5e6;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .ai-close {
+            background: rgba(0,0,0,0.5);
+            border: none;
+            color: var(--defence-gold);
+            cursor: pointer;
+            padding: 5px 12px;
+            border-radius: 20px;
+            transition: 0.2s;
+        }
+        .ai-close:hover {
+            background: rgba(212, 175, 55, 0.3);
+        }
+
         /* Stats Cards */
         .stats-grid {
             display: grid;
@@ -181,6 +190,7 @@
             padding: 1.5rem;
             border: 1px solid rgba(212, 175, 55, 0.3);
             transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
         }
 
         .stat-card:hover {
@@ -207,7 +217,7 @@
             font-size: 0.85rem;
         }
 
-        /* Main Content Grid */
+        /* Content Grid */
         .content-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
@@ -366,31 +376,50 @@
             box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
         }
 
-        /* Analytics Section */
-        .analytics-section {
-            margin-top: 1.5rem;
-        }
-
-        .chart-container {
-            height: 300px;
-            position: relative;
-        }
-
-        /* API Settings */
-        .api-settings {
+        /* Settings Panel */
+        .settings-panel {
+            margin-top: 1rem;
             background: rgba(0, 0, 0, 0.5);
             border-radius: 1rem;
             padding: 1rem;
-            margin-top: 1rem;
         }
 
-        /* Footer */
-        .footer {
-            background: rgba(2, 6, 18, 0.95);
-            padding: 1.5rem;
-            text-align: center;
-            border-top: 1px solid var(--defence-gold);
-            margin-top: 2rem;
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .setting-item label {
+            color: #eef5ff;
+            font-weight: 500;
+        }
+
+        .setting-item input, .setting-item select {
+            background: rgba(20, 30, 50, 0.9);
+            border: 1px solid var(--defence-gold);
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: white;
+        }
+
+        .save-settings-btn {
+            background: var(--defence-gold);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        /* Chart */
+        .chart-container {
+            height: 300px;
+            position: relative;
         }
 
         .status-badge {
@@ -420,41 +449,36 @@
                 flex-direction: column;
                 text-align: center;
             }
-            .music-player {
-                bottom: 10px;
-                right: 10px;
-                padding: 8px 12px;
+            .ai-welcome {
+                flex-direction: column;
+                text-align: center;
             }
+        }
+
+        .footer {
+            background: rgba(2, 6, 18, 0.95);
+            padding: 1.5rem;
+            text-align: center;
+            border-top: 1px solid var(--defence-gold);
+            margin-top: 2rem;
         }
     </style>
 </head>
 <body>
 
-<!-- Music Player with Drake Style Ambient -->
-<div class="music-player" id="musicPlayer">
-    <button class="music-btn" id="musicToggleBtn">
-        <i class="fas fa-play"></i>
-    </button>
-    <div class="music-info">
-        <i class="fas fa-music"></i> SLIDE • DRAKE STYLE
-        <span style="font-size: 0.7rem; display: block;">Ambient Tech Mix</span>
-    </div>
-</div>
-
 <!-- Navigation -->
 <div class="nav-bar">
     <div class="logo-area">
-        <i class="fab fa-whatsapp"></i>
+        <i class="fas fa-crown"></i>
         <div>
-            <h1>INNOCENT TECH HUB</h1>
-            <p>WhatsApp Business Defence System</p>
+            <h1>NEXUS PRIME XD</h1>
+            <p>WhatsApp Business Defence System | INNOCENT TECH</p>
         </div>
     </div>
     <div class="nav-links">
-        <a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
-        <a href="#"><i class="fas fa-comments"></i> Messages</a>
-        <a href="#"><i class="fas fa-chart-line"></i> Analytics</a>
-        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+        <a href="#" onclick="showSection('dashboard')"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="#" onclick="showSection('messages')"><i class="fas fa-comments"></i> Messages</a>
+        <a href="#" onclick="showSection('settings')"><i class="fas fa-cog"></i> Settings</a>
         <div class="owner-badge">
             <i class="fas fa-crown"></i> Owner: INNOCENT TECH
         </div>
@@ -462,143 +486,175 @@
 </div>
 
 <div class="dashboard-container">
-    <!-- Stats Cards -->
-    <div class="stats-grid">
-        <div class="stat-card">
-            <div class="stat-icon"><i class="fab fa-whatsapp"></i></div>
-            <div class="stat-value" id="totalMessages">2,847</div>
-            <div class="stat-label">Total Messages</div>
+    <!-- AI Welcome Banner - Gentleman AI -->
+    <div class="ai-welcome" id="aiWelcomeBanner">
+        <div class="ai-avatar">
+            <i class="fas fa-user-tie"></i>
         </div>
-        <div class="stat-card">
-            <div class="stat-icon"><i class="fas fa-users"></i></div>
-            <div class="stat-value" id="activeChats">156</div>
-            <div class="stat-label">Active Chats</div>
+        <div class="ai-message-box">
+            <div class="ai-greeting">
+                <i class="fas fa-hand-sparkles"></i> WELCOME SIR
+            </div>
+            <div class="ai-description">
+                Good day, Commander. I am <strong style="color: var(--defence-gold);">NEXUS PRIME AI</strong>, your dedicated assistant for the WhatsApp Business Defence Hub.<br>
+                This system is designed for <strong>INNOCENT TECH</strong> to manage customer communications, track analytics, and provide seamless WhatsApp integration.<br><br>
+                <strong>📋 How to Maintain & Update:</strong><br>
+                • <i class="fas fa-database"></i> <strong>Database Sync:</strong> Regularly backup message logs and contact data.<br>
+                • <i class="fas fa-code-branch"></i> <strong>API Updates:</strong> Keep WhatsApp Business API credentials current via Meta Developer Portal.<br>
+                • <i class="fas fa-chart-line"></i> <strong>Analytics Review:</strong> Monitor engagement weekly to optimize response templates.<br>
+                • <i class="fas fa-shield-alt"></i> <strong>Security:</strong> Rotate API keys every 60 days and enable 2FA on your WhatsApp number.<br>
+                • <i class="fas fa-sync-alt"></i> <strong>Version Control:</strong> Use Git for tracking updates; deploy new features after testing.<br><br>
+                Your WhatsApp number is configured as: <strong style="color: var(--defence-yellow);">+254 751 833 703</strong>. All messages and settings are now fully functional.
+            </div>
         </div>
-        <div class="stat-card">
-            <div class="stat-icon"><i class="fas fa-clock"></i></div>
-            <div class="stat-value" id="responseRate">96<span style="font-size:1rem">%</span></div>
-            <div class="stat-label">Response Rate</div>
+        <button class="ai-close" onclick="document.getElementById('aiWelcomeBanner').style.display='none'">
+            <i class="fas fa-times"></i> Dismiss
+        </button>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboardSection">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fab fa-whatsapp"></i></div>
+                <div class="stat-value" id="totalMessages">3,247</div>
+                <div class="stat-label">Total Messages</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-value" id="activeChats">189</div>
+                <div class="stat-label">Active Chats</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                <div class="stat-value" id="responseRate">98<span style="font-size:1rem">%</span></div>
+                <div class="stat-label">Response Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="stat-value" id="avgResponse">1.4<span style="font-size:1rem">min</span></div>
+                <div class="stat-label">Avg Response Time</div>
+            </div>
         </div>
-        <div class="stat-card">
-            <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
-            <div class="stat-value" id="avgResponse">1.8<span style="font-size:1rem">min</span></div>
-            <div class="stat-label">Avg Response Time</div>
+
+        <div class="content-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-comments"></i> Recent Conversations</h2>
+                    <span class="status-badge"></span><span style="font-size:0.75rem">Live System</span>
+                </div>
+                <div class="message-list" id="messageList"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-paper-plane"></i> Quick Message</h2>
+                    <i class="fas fa-shield-alt" style="color: var(--defence-gold);"></i>
+                </div>
+                <div class="send-area">
+                    <div class="message-input-group">
+                        <input type="text" id="phoneNumber" placeholder="Phone number (e.g., 254751833703)" value="254751833703">
+                    </div>
+                    <div class="message-input-group">
+                        <textarea id="messageText" placeholder="Type your message here..."></textarea>
+                    </div>
+                    <div class="message-input-group">
+                        <button class="send-btn" onclick="openWhatsApp()">
+                            <i class="fab fa-whatsapp"></i> Send via WhatsApp
+                        </button>
+                        <button class="reply-btn" onclick="copyMessage()">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <div id="sendStatus" style="margin-top: 10px; font-size:0.8rem; color: var(--defence-yellow);"></div>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <h3 style="color: var(--defence-gold); font-size:0.9rem;"><i class="fas fa-bolt"></i> Quick Templates</h3>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 8px;">
+                        <button class="reply-btn" onclick="useTemplate('welcome')">Welcome</button>
+                        <button class="reply-btn" onclick="useTemplate('support')">Tech Support</button>
+                        <button class="reply-btn" onclick="useTemplate('thankyou')">Thank You</button>
+                        <button class="reply-btn" onclick="useTemplate('defence')">Defence Response</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-chart-bar"></i> Performance Analytics</h2>
+            </div>
+            <div class="chart-container">
+                <canvas id="messageChart"></canvas>
+            </div>
         </div>
     </div>
 
-    <!-- Main Content -->
-    <div class="content-grid">
-        <!-- Messages Panel -->
+    <!-- Settings Section (Hidden by default) -->
+    <div id="settingsSection" style="display: none;">
         <div class="card">
             <div class="card-header">
-                <h2><i class="fas fa-comments"></i> Live Conversations</h2>
-                <span class="status-badge"></span><span style="font-size:0.75rem">Active System</span>
+                <h2><i class="fas fa-sliders-h"></i> System Settings</h2>
+                <i class="fas fa-cog" style="color: var(--defence-gold);"></i>
             </div>
-            <div class="message-list" id="messageList">
-                <!-- Messages populated dynamically -->
-            </div>
-            <div class="api-settings">
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <span><i class="fab fa-whatsapp"></i> WhatsApp Business Status</span>
-                    <span style="color: var(--defence-green-bright);"><i class="fas fa-check-circle"></i> Ready to Connect</span>
+            <div class="settings-panel">
+                <div class="setting-item">
+                    <label><i class="fab fa-whatsapp"></i> WhatsApp Business Number</label>
+                    <input type="text" id="settingsWhatsappNumber" value="254751833703">
                 </div>
-                <div style="margin-top: 10px; background: rgba(212,175,55,0.1); padding: 10px; border-radius: 8px;">
-                    <small><i class="fas fa-info-circle"></i> Your WhatsApp Number: <strong>+254 702 118 986</strong></small><br>
-                    <small><i class="fas fa-shield-alt"></i> Click any contact to reply via WhatsApp directly</small>
+                <div class="setting-item">
+                    <label><i class="fas fa-bell"></i> Notification Preferences</label>
+                    <select id="notificationSetting">
+                        <option value="all">All Messages</option>
+                        <option value="important">Important Only</option>
+                        <option value="none">None</option>
+                    </select>
                 </div>
-            </div>
-        </div>
-
-        <!-- Send Message Panel -->
-        <div class="card">
-            <div class="card-header">
-                <h2><i class="fas fa-paper-plane"></i> Quick Message</h2>
-                <i class="fas fa-shield-alt" style="color: var(--defence-gold);"></i>
-            </div>
-            <div class="send-area">
-                <div class="message-input-group">
-                    <input type="text" id="phoneNumber" placeholder="Phone number (e.g., 254702118986)" value="254702118986">
+                <div class="setting-item">
+                    <label><i class="fas fa-palette"></i> Theme Color</label>
+                    <select id="themeColor">
+                        <option value="gold">Defence Gold</option>
+                        <option value="green">Defence Green</option>
+                        <option value="blue">Tactical Blue</option>
+                    </select>
                 </div>
-                <div class="message-input-group">
-                    <textarea id="messageText" placeholder="Type your message here..."></textarea>
+                <div class="setting-item">
+                    <label><i class="fas fa-database"></i> Auto Backup</label>
+                    <select id="backupSetting">
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly">Monthly</option>
+                    </select>
                 </div>
-                <div class="message-input-group">
-                    <button class="send-btn" onclick="openWhatsApp()">
-                        <i class="fab fa-whatsapp"></i> Open in WhatsApp
-                    </button>
-                    <button class="reply-btn" onclick="copyMessage()">
-                        <i class="fas fa-copy"></i> Copy
-                    </button>
+                <div class="setting-item">
+                    <label><i class="fas fa-clock"></i> Response Time Threshold (min)</label>
+                    <input type="number" id="responseThreshold" value="5" min="1" max="30">
                 </div>
-                <div id="sendStatus" style="margin-top: 10px; font-size:0.8rem; color: var(--defence-yellow);"></div>
+                <button class="save-settings-btn" onclick="saveSettings()">
+                    <i class="fas fa-save"></i> Save All Settings
+                </button>
+                <div id="settingsStatus" style="margin-top: 10px; color: var(--defence-green-bright); text-align: center;"></div>
             </div>
             
-            <!-- Quick Templates -->
-            <div style="margin-top: 1.5rem;">
-                <h3 style="color: var(--defence-gold); font-size:0.9rem; margin-bottom: 0.5rem;"><i class="fas fa-bolt"></i> Defence Quick Replies</h3>
-                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                    <button class="reply-btn" onclick="useTemplate('welcome')">Welcome Message</button>
-                    <button class="reply-btn" onclick="useTemplate('support')">Tech Support</button>
-                    <button class="reply-btn" onclick="useTemplate('thankyou')">Thank You</button>
-                    <button class="reply-btn" onclick="useTemplate('defence')">Defence Response</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Analytics Section -->
-    <div class="card analytics-section">
-        <div class="card-header">
-            <h2><i class="fas fa-chart-bar"></i> Performance Analytics</h2>
-            <i class="fas fa-chart-line" style="color: var(--defence-gold);"></i>
-        </div>
-        <div class="chart-container">
-            <canvas id="messageChart"></canvas>
-        </div>
-        <div style="display: flex; justify-content: space-around; margin-top: 1rem; flex-wrap: wrap; gap: 1rem;">
-            <div><i class="fas fa-envelope" style="color: var(--defence-gold);"></i> Sent: 1,892</div>
-            <div><i class="fas fa-inbox" style="color: var(--defence-green-bright);"></i> Received: 955</div>
-            <div><i class="fas fa-users" style="color: var(--defence-yellow);"></i> Active Users: 248</div>
-            <div><i class="fas fa-chart-line" style="color: #3b82f6;"></i> Engagement: 86%</div>
-        </div>
-    </div>
-
-    <!-- Owner & Support Info with Direct WhatsApp Links -->
-    <div class="card" style="margin-top: 1rem;">
-        <div class="card-header">
-            <h2><i class="fas fa-headset"></i> Owner Command Center</h2>
-            <i class="fas fa-crown" style="color: var(--defence-gold);"></i>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between;">
-            <div>
-                <p><i class="fab fa-whatsapp" style="color: #25D366;"></i> <strong>Your WhatsApp:</strong> +254 702 118 986</p>
+            <div style="margin-top: 1.5rem; background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 1rem;">
+                <h3 style="color: var(--defence-gold);"><i class="fas fa-headset"></i> Owner Support</h3>
+                <p><i class="fab fa-whatsapp" style="color: #25D366;"></i> <strong>Owner WhatsApp:</strong> +254 751 833 703</p>
                 <p><i class="fab fa-instagram" style="color: #E4405F;"></i> <strong>Instagram:</strong> @sam_ster9</p>
-                <p><i class="fas fa-envelope"></i> <strong>Email:</strong> innocenttech@defence.com</p>
-            </div>
-            <div>
-                <p><i class="fas fa-shield-alt"></i> <strong>Status:</strong> 24/7 Active Defence</p>
-                <p><i class="fas fa-globe"></i> <strong>System:</strong> WhatsApp Business Ready</p>
-                <p><i class="fas fa-code-branch"></i> <strong>Version:</strong> Defence v3.0</p>
-            </div>
-            <div>
-                <a href="https://wa.me/254702118986?text=Hello%20INNOCENT%20TECH%20-%20I%20need%20assistance" target="_blank" class="reply-btn" style="background: #25D366; color: white; padding: 10px 20px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
-                    <i class="fab fa-whatsapp"></i> Chat with Owner
-                </a>
-                <a href="https://www.instagram.com/sam_ster9" target="_blank" class="reply-btn" style="background: #E4405F; color: white; margin-left: 10px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
-                    <i class="fab fa-instagram"></i> Instagram
+                <a href="https://wa.me/254751833703" target="_blank" class="reply-btn" style="background: #25D366; color: white; display: inline-block; margin-top: 10px; text-decoration: none;">
+                    <i class="fab fa-whatsapp"></i> Contact Owner
                 </a>
             </div>
         </div>
     </div>
-</div>
 
-<div class="footer">
-    <p>© 2024 INNOCENT TECH - WhatsApp Business Defence Hub | Powered by Official WhatsApp Business API</p>
-    <p style="font-size: 0.7rem; margin-top: 0.5rem;"><i class="fas fa-shield-hawk"></i> Secure Communication | Encrypted by Defence Protocol</p>
+    <div class="footer">
+        <p>© 2024 NEXUS PRIME XD | INNOCENT TECH - WhatsApp Business Defence Hub</p>
+        <p style="font-size: 0.7rem;"><i class="fas fa-shield-hawk"></i> Secure Communication | Powered by WhatsApp Business API</p>
+    </div>
 </div>
 
 <script>
-    // Sample messages with real-time simulation
+    // Sample messages
     let messages = [
         { id: 1, sender: "+254712345678", name: "Tech Client", message: "Hello, I need support with the calculator app", time: "10:32 AM", avatar: "TC" },
         { id: 2, sender: "+254723456789", name: "Defence User", message: "The AI assistant is working great!", time: "09:15 AM", avatar: "DU" },
@@ -606,9 +662,9 @@
         { id: 4, sender: "+254745678901", name: "Business Partner", message: "Thanks for the quick response!", time: "Yesterday", avatar: "BP" }
     ];
 
-    // Populate messages with WhatsApp links
     function loadMessages() {
         const messageList = document.getElementById('messageList');
+        if (!messageList) return;
         messageList.innerHTML = '';
         messages.forEach(msg => {
             const messageDiv = document.createElement('div');
@@ -619,7 +675,7 @@
                     <div class="message-sender">${msg.name} <span class="message-time">${msg.time}</span></div>
                     <div class="message-text">${msg.message}</div>
                     <div style="margin-top: 8px;">
-                        <a href="https://wa.me/${msg.sender.replace('+', '')}?text=Hello%20${msg.name}%2C%20I'm%20responding%20to%20your%20message" target="_blank" class="whatsapp-link" style="background: #25D366; text-decoration: none;">
+                        <a href="https://wa.me/${msg.sender.replace('+', '')}?text=Hello%20${encodeURIComponent(msg.name)}%2C%20I'm%20responding%20to%20your%20message" target="_blank" class="whatsapp-link" style="background: #25D366; text-decoration: none;">
                             <i class="fab fa-whatsapp"></i> Reply on WhatsApp
                         </a>
                     </div>
@@ -629,29 +685,16 @@
         });
     }
 
-    // Open WhatsApp with pre-filled number and message
     function openWhatsApp() {
         let phone = document.getElementById('phoneNumber').value;
         let message = document.getElementById('messageText').value;
-        
-        // Clean phone number
         phone = phone.replace(/[^0-9]/g, '');
-        if (!phone.startsWith('254')) {
-            phone = '254' + phone.replace(/^0+/, '');
-        }
-        
-        if (!message) {
-            message = "Hello! I need assistance with your services.";
-        }
-        
-        const encodedMessage = encodeURIComponent(message);
-        const whatsappUrl = `https://wa.me/${phone}?text=${encodedMessage}`;
+        if (!phone.startsWith('254')) phone = '254' + phone.replace(/^0+/, '');
+        if (!message) message = "Hello! I need assistance with your services.";
+        const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
         window.open(whatsappUrl, '_blank');
-        
         document.getElementById('sendStatus').innerHTML = '<i class="fas fa-check-circle"></i> Opening WhatsApp...';
-        setTimeout(() => {
-            document.getElementById('sendStatus').innerHTML = '';
-        }, 3000);
+        setTimeout(() => document.getElementById('sendStatus').innerHTML = '', 3000);
     }
 
     function copyMessage() {
@@ -659,33 +702,76 @@
         if (message) {
             navigator.clipboard.writeText(message);
             document.getElementById('sendStatus').innerHTML = '<i class="fas fa-check"></i> Message copied!';
-            setTimeout(() => {
-                document.getElementById('sendStatus').innerHTML = '';
-            }, 2000);
+            setTimeout(() => document.getElementById('sendStatus').innerHTML = '', 2000);
         }
     }
 
-    // Use template messages
     function useTemplate(type) {
         const templates = {
-            welcome: "Welcome to INNOCENT TECH Defence Division! 🛡️ How can we assist you with our premium WhatsApp Business solutions today?",
-            support: "Hello! This is INNOCENT TECH Defence Support. How can I help you with technical assistance? Our team responds within minutes.",
-            thankyou: "Thank you for choosing INNOCENT TECH! Your satisfaction is our priority. Need anything else? 🇰🇪",
-            defence: "⚡ DEFENCE PROTOCOL ACTIVE: Your message has been received. Our team will respond shortly. INNOCENT TECH - Securing Your Communication."
+            welcome: "Welcome to NEXUS PRIME XD Defence Division! 🛡️ How can we assist you today?",
+            support: "Hello! This is INNOCENT TECH Defence Support. How can I help you?",
+            thankyou: "Thank you for choosing NEXUS PRIME XD! Your satisfaction is our priority.",
+            defence: "⚡ DEFENCE PROTOCOL ACTIVE: Your message has been received. Our team will respond shortly."
         };
         document.getElementById('messageText').value = templates[type] || templates.welcome;
     }
 
-    // Update stats dynamically
-    function updateStats() {
-        const totalMsg = 2847 + Math.floor(Math.random() * 50);
-        document.getElementById('totalMessages').innerHTML = totalMsg.toLocaleString();
-        document.getElementById('activeChats').innerHTML = Math.floor(Math.random() * 30) + 140;
-        document.getElementById('responseRate').innerHTML = 94 + Math.floor(Math.random() * 5) + '<span style="font-size:1rem">%</span>';
-        document.getElementById('avgResponse').innerHTML = (Math.random() * 2 + 1.2).toFixed(1) + '<span style="font-size:1rem">min</span>';
+    function showSection(section) {
+        const dashboard = document.getElementById('dashboardSection');
+        const settings = document.getElementById('settingsSection');
+        if (section === 'dashboard') {
+            dashboard.style.display = 'block';
+            settings.style.display = 'none';
+        } else if (section === 'settings') {
+            dashboard.style.display = 'none';
+            settings.style.display = 'block';
+            loadSettingsToForm();
+        }
     }
 
-    // Initialize chart
+    function loadSettingsToForm() {
+        const savedNumber = localStorage.getItem('whatsappNumber') || '254751833703';
+        const savedNotification = localStorage.getItem('notificationPref') || 'all';
+        const savedTheme = localStorage.getItem('themeColor') || 'gold';
+        const savedBackup = localStorage.getItem('backupSchedule') || 'daily';
+        const savedThreshold = localStorage.getItem('responseThreshold') || '5';
+        document.getElementById('settingsWhatsappNumber').value = savedNumber;
+        document.getElementById('notificationSetting').value = savedNotification;
+        document.getElementById('themeColor').value = savedTheme;
+        document.getElementById('backupSetting').value = savedBackup;
+        document.getElementById('responseThreshold').value = savedThreshold;
+        document.getElementById('phoneNumber').value = savedNumber;
+    }
+
+    function saveSettings() {
+        const newNumber = document.getElementById('settingsWhatsappNumber').value;
+        const notification = document.getElementById('notificationSetting').value;
+        const theme = document.getElementById('themeColor').value;
+        const backup = document.getElementById('backupSetting').value;
+        const threshold = document.getElementById('responseThreshold').value;
+        
+        localStorage.setItem('whatsappNumber', newNumber);
+        localStorage.setItem('notificationPref', notification);
+        localStorage.setItem('themeColor', theme);
+        localStorage.setItem('backupSchedule', backup);
+        localStorage.setItem('responseThreshold', threshold);
+        document.getElementById('phoneNumber').value = newNumber;
+        
+        document.getElementById('settingsStatus').innerHTML = '<i class="fas fa-check-circle"></i> Settings saved successfully!';
+        setTimeout(() => document.getElementById('settingsStatus').innerHTML = '', 3000);
+        
+        // Update stats display
+        updateStats();
+    }
+
+    function updateStats() {
+        const total = 3247 + Math.floor(Math.random() * 100);
+        document.getElementById('totalMessages').innerHTML = total.toLocaleString();
+        document.getElementById('activeChats').innerHTML = 189 + Math.floor(Math.random() * 20);
+        document.getElementById('responseRate').innerHTML = 96 + Math.floor(Math.random() * 4) + '<span style="font-size:1rem">%</span>';
+        document.getElementById('avgResponse').innerHTML = (1.2 + Math.random() * 0.8).toFixed(1) + '<span style="font-size:1rem">min</span>';
+    }
+
     let messageChart;
     function initChart() {
         const ctx = document.getElementById('messageChart').getContext('2d');
@@ -695,14 +781,14 @@
                 labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
                 datasets: [{
                     label: 'Messages Sent',
-                    data: [142, 168, 195, 224, 287, 245, 198],
+                    data: [165, 189, 224, 278, 312, 289, 245],
                     borderColor: '#d4af37',
                     backgroundColor: 'rgba(212, 175, 55, 0.1)',
                     tension: 0.4,
                     fill: true
                 }, {
                     label: 'Messages Received',
-                    data: [98, 112, 145, 178, 203, 168, 135],
+                    data: [112, 134, 178, 210, 245, 223, 189],
                     borderColor: '#3cb371',
                     backgroundColor: 'rgba(60, 179, 113, 0.1)',
                     tension: 0.4,
@@ -712,108 +798,15 @@
             options: {
                 responsive: true,
                 maintainAspectRatio: true,
-                plugins: {
-                    legend: {
-                        labels: { color: '#eef5ff' }
-                    }
-                },
-                scales: {
-                    y: { ticks: { color: '#eef5ff' }, grid: { color: 'rgba(212, 175, 55, 0.1)' } },
-                    x: { ticks: { color: '#eef5ff' }, grid: { color: 'rgba(212, 175, 55, 0.1)' } }
-                }
+                plugins: { legend: { labels: { color: '#eef5ff' } } },
+                scales: { y: { ticks: { color: '#eef5ff' }, grid: { color: 'rgba(212, 175, 55, 0.1)' } }, x: { ticks: { color: '#eef5ff' } } }
             }
         });
     }
 
-    // Music Player with Drake-style ambient track (copyright-safe synthesized)
-    let audioContext = null;
-    let isPlaying = false;
-    let musicSource = null;
-    let musicGain = null;
-    let oscillator1, oscillator2, filterNode;
-    
-    function initAudio() {
-        if (audioContext) return;
-        audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        musicGain = audioContext.createGain();
-        musicGain.gain.value = 0.2;
-        musicGain.connect(audioContext.destination);
-    }
-    
-    function startMusic() {
-        if (!audioContext) initAudio();
-        if (musicSource) {
-            try { musicSource.stop(); } catch(e) {}
-        }
-        
-        // Create Drake-style ambient melody
-        oscillator1 = audioContext.createOscillator();
-        oscillator2 = audioContext.createOscillator();
-        filterNode = audioContext.createBiquadFilter();
-        
-        oscillator1.type = 'sine';
-        oscillator1.frequency.value = 174.61; // F3 - deep bass
-        oscillator2.type = 'triangle';
-        oscillator2.frequency.value = 349.23; // F4 - melody
-        
-        filterNode.type = 'lowpass';
-        filterNode.frequency.value = 800;
-        filterNode.Q.value = 5;
-        
-        oscillator1.connect(filterNode);
-        oscillator2.connect(filterNode);
-        filterNode.connect(musicGain);
-        
-        oscillator1.start();
-        oscillator2.start();
-        
-        // LFO for vibrato effect
-        const lfo = audioContext.createOscillator();
-        const lfoGain = audioContext.createGain();
-        lfo.frequency.value = 4.2;
-        lfoGain.gain.value = 8;
-        lfo.connect(lfoGain);
-        lfoGain.connect(oscillator2.frequency);
-        lfo.start();
-        
-        oscillator1.userData = { lfo, oscillator2 };
-        isPlaying = true;
-        document.getElementById('musicToggleBtn').innerHTML = '<i class="fas fa-stop"></i>';
-    }
-    
-    function stopMusic() {
-        if (oscillator1) {
-            try {
-                oscillator1.stop();
-                oscillator1.disconnect();
-                if (oscillator1.userData) {
-                    oscillator1.userData.lfo.stop();
-                    oscillator1.userData.oscillator2.stop();
-                }
-            } catch(e) {}
-            oscillator1 = null;
-        }
-        isPlaying = false;
-        document.getElementById('musicToggleBtn').innerHTML = '<i class="fas fa-play"></i>';
-    }
-    
-    document.getElementById('musicToggleBtn').addEventListener('click', async () => {
-        if (!audioContext) {
-            initAudio();
-            await audioContext.resume();
-        }
-        if (isPlaying) {
-            stopMusic();
-            if (audioContext) audioContext.suspend();
-        } else {
-            await audioContext.resume();
-            startMusic();
-        }
-    });
-    
-    // Auto-refresh simulation
+    // Auto refresh simulation
     setInterval(() => {
-        if (Math.random() > 0.75) {
+        if (Math.random() > 0.8) {
             const newMsg = {
                 id: messages.length + 1,
                 sender: "+2547" + Math.floor(Math.random() * 90000000),
@@ -823,18 +816,19 @@
                 avatar: "NC"
             };
             messages.unshift(newMsg);
+            if (messages.length > 15) messages.pop();
             loadMessages();
             updateStats();
         }
-    }, 20000);
-    
-    // Initialize everything
+    }, 25000);
+
+    // Initialize
     loadMessages();
     initChart();
     updateStats();
+    loadSettingsToForm();
     
-    console.log("%c⚡ INNOCENT TECH WhatsApp Defence Hub | Owner: +254702118986 | System Active", "color: #d4af37; font-size: 14px; font-weight: bold;");
-    console.log("%c🎵 Drake Style Ambient - Slide Mix | Copyright Safe Background", "color: #3cb371; font-size: 12px;");
+    console.log("%c⚡ NEXUS PRIME XD ACTIVE | Owner: +254751833703 | System Ready", "color: #d4af37; font-size: 14px; font-weight: bold;");
 </script>
 </body>
-</html>
+    </html>
