@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>NEXUS PRIME XD | WhatsApp dashboard Business Defence Hub</title>
+    <title>NEXUS PRIME XD | AI Voice WhatsApp Defence Hub</title>
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <!-- Chart.js for analytics -->
@@ -22,7 +22,6 @@
             overflow-x: hidden;
         }
 
-        /* Defence Color Scheme */
         :root {
             --defence-gold: #d4af37;
             --defence-gold-dark: #b8941f;
@@ -35,7 +34,6 @@
             --defence-card-bg: rgba(8, 14, 26, 0.85);
         }
 
-        /* Navigation Bar */
         .nav-bar {
             background: rgba(2, 6, 18, 0.95);
             backdrop-filter: blur(12px);
@@ -114,68 +112,94 @@
             gap: 8px;
         }
 
-        /* Main Container */
         .dashboard-container {
             max-width: 1400px;
             margin: 0 auto;
             padding: 2rem;
         }
 
-        /* AI Welcome Banner */
-        .ai-welcome {
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(46, 139, 87, 0.2));
-            border-left: 4px solid var(--defence-gold);
-            border-radius: 1rem;
-            padding: 1.2rem 1.5rem;
+        /* AI Voice Dashboard Banner */
+        .ai-voice-dashboard {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(46, 139, 87, 0.25));
+            border-radius: 1.5rem;
+            padding: 1.5rem;
             margin-bottom: 2rem;
+            border: 1px solid var(--defence-gold);
+            backdrop-filter: blur(12px);
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 1.5rem;
             flex-wrap: wrap;
-            backdrop-filter: blur(8px);
         }
-        .ai-avatar {
-            width: 60px;
-            height: 60px;
+
+        .voice-avatar {
+            width: 80px;
+            height: 80px;
             background: linear-gradient(135deg, var(--defence-gold), var(--defence-green));
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2rem;
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
-        }
-        .ai-message-box {
-            flex: 1;
-        }
-        .ai-greeting {
-            color: var(--defence-yellow);
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-        .ai-greeting i {
-            margin-right: 8px;
-        }
-        .ai-description {
-            color: #cbd5e6;
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-        .ai-close {
-            background: rgba(0,0,0,0.5);
-            border: none;
-            color: var(--defence-gold);
-            cursor: pointer;
-            padding: 5px 12px;
-            border-radius: 20px;
-            transition: 0.2s;
-        }
-        .ai-close:hover {
-            background: rgba(212, 175, 55, 0.3);
+            font-size: 2.5rem;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            animation: pulseGlow 2s infinite;
         }
 
-        /* Stats Cards */
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        .voice-info {
+            flex: 1;
+        }
+
+        .voice-info h2 {
+            color: var(--defence-yellow);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .voice-info p {
+            color: #cbd5e6;
+            font-size: 0.9rem;
+        }
+
+        .voice-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .voice-btn {
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--defence-gold);
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            color: var(--defence-yellow);
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .voice-btn:hover {
+            background: var(--defence-gold);
+            color: #0a0f1c;
+            transform: scale(1.02);
+        }
+
+        .voice-status {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: var(--defence-green-bright);
+        }
+
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -217,7 +241,6 @@
             font-size: 0.85rem;
         }
 
-        /* Content Grid */
         .content-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
@@ -225,7 +248,6 @@
             margin-bottom: 2rem;
         }
 
-        /* Cards */
         .card {
             background: var(--defence-card-bg);
             backdrop-filter: blur(12px);
@@ -251,7 +273,6 @@
             gap: 8px;
         }
 
-        /* Message List */
         .message-list {
             max-height: 400px;
             overflow-y: auto;
@@ -331,19 +352,13 @@
             gap: 5px;
         }
 
-        /* Send Message Area */
-        .send-area {
-            margin-top: 1rem;
-        }
-
         .message-input-group {
             display: flex;
             gap: 0.75rem;
             margin-top: 1rem;
         }
 
-        .message-input-group input, 
-        .message-input-group select,
+        .message-input-group input,
         .message-input-group textarea {
             flex: 1;
             background: rgba(20, 30, 50, 0.9);
@@ -356,7 +371,6 @@
         }
 
         .message-input-group textarea {
-            resize: vertical;
             min-height: 80px;
         }
 
@@ -376,7 +390,6 @@
             box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
         }
 
-        /* Settings Panel */
         .settings-panel {
             margin-top: 1rem;
             background: rgba(0, 0, 0, 0.5);
@@ -397,7 +410,8 @@
             font-weight: 500;
         }
 
-        .setting-item input, .setting-item select {
+        .setting-item input,
+        .setting-item select {
             background: rgba(20, 30, 50, 0.9);
             border: 1px solid var(--defence-gold);
             border-radius: 8px;
@@ -416,7 +430,6 @@
             width: 100%;
         }
 
-        /* Chart */
         .chart-container {
             height: 300px;
             position: relative;
@@ -438,23 +451,6 @@
             100% { opacity: 1; transform: scale(1); }
         }
 
-        @media (max-width: 768px) {
-            .dashboard-container {
-                padding: 1rem;
-            }
-            .content-grid {
-                grid-template-columns: 1fr;
-            }
-            .nav-bar {
-                flex-direction: column;
-                text-align: center;
-            }
-            .ai-welcome {
-                flex-direction: column;
-                text-align: center;
-            }
-        }
-
         .footer {
             background: rgba(2, 6, 18, 0.95);
             padding: 1.5rem;
@@ -462,17 +458,23 @@
             border-top: 1px solid var(--defence-gold);
             margin-top: 2rem;
         }
+
+        @media (max-width: 768px) {
+            .dashboard-container { padding: 1rem; }
+            .content-grid { grid-template-columns: 1fr; }
+            .nav-bar { flex-direction: column; text-align: center; }
+            .ai-voice-dashboard { flex-direction: column; text-align: center; }
+        }
     </style>
 </head>
 <body>
 
-<!-- Navigation -->
 <div class="nav-bar">
     <div class="logo-area">
         <i class="fas fa-crown"></i>
         <div>
             <h1>NEXUS PRIME XD</h1>
-            <p>WhatsApp Business Defence System | INNOCENT TECH</p>
+            <p>AI Voice | WhatsApp Business Defence Hub | INNOCENT TECH</p>
         </div>
     </div>
     <div class="nav-links">
@@ -486,30 +488,29 @@
 </div>
 
 <div class="dashboard-container">
-    <!-- AI Welcome Banner - Gentleman AI -->
-    <div class="ai-welcome" id="aiWelcomeBanner">
-        <div class="ai-avatar">
-            <i class="fas fa-user-tie"></i>
+    <!-- AI Voice Dashboard Section -->
+    <div class="ai-voice-dashboard" id="aiVoiceDashboard">
+        <div class="voice-avatar">
+            <i class="fas fa-microphone-alt"></i>
         </div>
-        <div class="ai-message-box">
-            <div class="ai-greeting">
-                <i class="fas fa-hand-sparkles"></i> WELCOME SIR
-            </div>
-            <div class="ai-description">
-                Good day, Commander. I am <strong style="color: var(--defence-gold);">NEXUS PRIME AI</strong>, your dedicated assistant for the WhatsApp Business Defence Hub.<br>
-                This system is designed for <strong>INNOCENT TECH</strong> to manage customer communications, track analytics, and provide seamless WhatsApp integration.<br><br>
-                <strong>📋 How to Maintain & Update:</strong><br>
-                • <i class="fas fa-database"></i> <strong>Database Sync:</strong> Regularly backup message logs and contact data.<br>
-                • <i class="fas fa-code-branch"></i> <strong>API Updates:</strong> Keep WhatsApp Business API credentials current via Meta Developer Portal.<br>
-                • <i class="fas fa-chart-line"></i> <strong>Analytics Review:</strong> Monitor engagement weekly to optimize response templates.<br>
-                • <i class="fas fa-shield-alt"></i> <strong>Security:</strong> Rotate API keys every 60 days and enable 2FA on your WhatsApp number.<br>
-                • <i class="fas fa-sync-alt"></i> <strong>Version Control:</strong> Use Git for tracking updates; deploy new features after testing.<br><br>
-                Your WhatsApp number is configured as: <strong style="color: var(--defence-yellow);">+254 751 833 703</strong>. All messages and settings are now fully functional.
+        <div class="voice-info">
+            <h2><i class="fas fa-robot"></i> AI VOICE ASSISTANT | GENTLEMAN'S VOICE</h2>
+            <p>Advanced neural voice synthesis - Real-time voice responses for WhatsApp Business Management</p>
+            <div class="voice-status" id="voiceStatusText">
+                <i class="fas fa-circle" style="color: #2ecc71; font-size: 0.6rem;"></i> Voice Engine Ready
             </div>
         </div>
-        <button class="ai-close" onclick="document.getElementById('aiWelcomeBanner').style.display='none'">
-            <i class="fas fa-times"></i> Dismiss
-        </button>
+        <div class="voice-controls">
+            <button class="voice-btn" onclick="testVoiceMessage()">
+                <i class="fas fa-head-side-headphones"></i> Test Voice
+            </button>
+            <button class="voice-btn" onclick="speakDashboardUpdate()">
+                <i class="fas fa-chart-line"></i> Speak Stats
+            </button>
+            <button class="voice-btn" onclick="toggleVoiceWelcome()">
+                <i class="fas fa-bell"></i> Welcome Voice
+            </button>
+        </div>
     </div>
 
     <!-- Dashboard Section -->
@@ -583,6 +584,7 @@
         <div class="card">
             <div class="card-header">
                 <h2><i class="fas fa-chart-bar"></i> Performance Analytics</h2>
+                <button class="reply-btn" onclick="speakAnalytics()"><i class="fas fa-volume-up"></i> Voice Report</button>
             </div>
             <div class="chart-container">
                 <canvas id="messageChart"></canvas>
@@ -590,7 +592,7 @@
         </div>
     </div>
 
-    <!-- Settings Section (Hidden by default) -->
+    <!-- Settings Section -->
     <div id="settingsSection" style="display: none;">
         <div class="card">
             <div class="card-header">
@@ -611,19 +613,10 @@
                     </select>
                 </div>
                 <div class="setting-item">
-                    <label><i class="fas fa-palette"></i> Theme Color</label>
-                    <select id="themeColor">
-                        <option value="gold">Defence Gold</option>
-                        <option value="green">Defence Green</option>
-                        <option value="blue">Tactical Blue</option>
-                    </select>
-                </div>
-                <div class="setting-item">
-                    <label><i class="fas fa-database"></i> Auto Backup</label>
-                    <select id="backupSetting">
-                        <option value="daily">Daily</option>
-                        <option value="weekly">Weekly</option>
-                        <option value="monthly">Monthly</option>
+                    <label><i class="fas fa-volume-up"></i> Voice Assistant Gender</label>
+                    <select id="voiceGender" onchange="setVoiceGender()">
+                        <option value="male">Gentleman Voice (Current)</option>
+                        <option value="female">Lady Voice</option>
                     </select>
                 </div>
                 <div class="setting-item">
@@ -648,20 +641,79 @@
     </div>
 
     <div class="footer">
-        <p>© 2024 NEXUS PRIME XD | INNOCENT TECH - WhatsApp Business Defence Hub</p>
-        <p style="font-size: 0.7rem;"><i class="fas fa-shield-hawk"></i> Secure Communication | Powered by WhatsApp Business API</p>
+        <p>© 2026 NEXUS PRIME XD | INNOCENT TECH - AI Voice WhatsApp Defence Hub</p>
+        <p style="font-size: 0.7rem;"><i class="fas fa-shield-hawk"></i> Secure Communication | AI Voice Assistant Active</p>
     </div>
 </div>
 
 <script>
-    // Sample messages
+    // ========== AI VOICE SYNTHESIS - Gentleman's Voice ==========
+    let synth = window.speechSynthesis;
+    let currentVoiceGender = 'male';
+    
+    function getVoice() {
+        let voices = synth.getVoices();
+        if (currentVoiceGender === 'male') {
+            return voices.find(voice => voice.name.includes('Google UK English Male') || voice.name.includes('Microsoft David') || voice.name.includes('Daniel')) || voices[0];
+        } else {
+            return voices.find(voice => voice.name.includes('Google UK English Female') || voice.name.includes('Microsoft Zira') || voice.name.includes('Samantha')) || voices[0];
+        }
+    }
+    
+    function speakText(text) {
+        if (!synth) return;
+        synth.cancel();
+        let utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 0.95;
+        utterance.pitch = currentVoiceGender === 'male' ? 1.0 : 1.3;
+        utterance.volume = 1;
+        let voice = getVoice();
+        if (voice) utterance.voice = voice;
+        utterance.lang = 'en-US';
+        synth.speak(utterance);
+        document.getElementById('voiceStatusText').innerHTML = '<i class="fas fa-volume-up" style="color: #ffd700;"></i> Speaking...';
+        utterance.onend = () => {
+            document.getElementById('voiceStatusText').innerHTML = '<i class="fas fa-circle" style="color: #2ecc71; font-size: 0.6rem;"></i> Voice Engine Ready';
+        };
+    }
+    
+    function testVoiceMessage() {
+        speakText("Hello Commander! This is your AI Voice Assistant. Nexus Prime XD Defence System is fully operational. All WhatsApp Business integrations are active and ready.");
+    }
+    
+    function speakDashboardUpdate() {
+        let total = document.getElementById('totalMessages').innerText;
+        let active = document.getElementById('activeChats').innerText;
+        let rate = document.getElementById('responseRate').innerText;
+        speakText(`Dashboard update. Total messages: ${total}. Active chats: ${active}. Response rate: ${rate}. System running optimally.`);
+    }
+    
+    function speakAnalytics() {
+        speakText("Analytics report. This week, message volume increased by 15 percent. Peak activity on Friday. Response time improved by 8 percent. All defence protocols nominal.");
+    }
+    
+    function toggleVoiceWelcome() {
+        speakText("Welcome to Nexus Prime XD WhatsApp Business Defence Hub. This system is powered by INNOCENT TECH. All your customer communication, analytics, and voice assistance are now integrated. Thank you for choosing our defence-grade platform.");
+    }
+    
+    function setVoiceGender() {
+        currentVoiceGender = document.getElementById('voiceGender').value;
+        speakText(`Voice mode changed to ${currentVoiceGender === 'male' ? 'gentleman' : 'lady'} voice. All system announcements will use this voice.`);
+    }
+    
+    // Auto welcome voice on load
+    setTimeout(() => {
+        speakText("Nexus Prime XD system online. Welcome to the WhatsApp Business Defence Hub. Your messages and analytics are ready.");
+    }, 1500);
+    
+    // ========== MESSAGING SYSTEM ==========
     let messages = [
         { id: 1, sender: "+254712345678", name: "Tech Client", message: "Hello, I need support with the calculator app", time: "10:32 AM", avatar: "TC" },
         { id: 2, sender: "+254723456789", name: "Defence User", message: "The AI assistant is working great!", time: "09:15 AM", avatar: "DU" },
         { id: 3, sender: "+254734567890", name: "Support Requester", message: "How do I connect WhatsApp Business API?", time: "Yesterday", avatar: "SR" },
         { id: 4, sender: "+254745678901", name: "Business Partner", message: "Thanks for the quick response!", time: "Yesterday", avatar: "BP" }
     ];
-
+    
     function loadMessages() {
         const messageList = document.getElementById('messageList');
         if (!messageList) return;
@@ -678,13 +730,14 @@
                         <a href="https://wa.me/${msg.sender.replace('+', '')}?text=Hello%20${encodeURIComponent(msg.name)}%2C%20I'm%20responding%20to%20your%20message" target="_blank" class="whatsapp-link" style="background: #25D366; text-decoration: none;">
                             <i class="fab fa-whatsapp"></i> Reply on WhatsApp
                         </a>
+                        <button class="reply-btn" onclick="speakText('Replying to ${msg.name}. Message: ${msg.message}')" style="margin-left: 8px;"><i class="fas fa-volume-up"></i> Listen</button>
                     </div>
                 </div>
             `;
             messageList.appendChild(messageDiv);
         });
     }
-
+    
     function openWhatsApp() {
         let phone = document.getElementById('phoneNumber').value;
         let message = document.getElementById('messageText').value;
@@ -694,18 +747,20 @@
         const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
         window.open(whatsappUrl, '_blank');
         document.getElementById('sendStatus').innerHTML = '<i class="fas fa-check-circle"></i> Opening WhatsApp...';
+        speakText(`Opening WhatsApp for ${phone}`);
         setTimeout(() => document.getElementById('sendStatus').innerHTML = '', 3000);
     }
-
+    
     function copyMessage() {
         const message = document.getElementById('messageText').value;
         if (message) {
             navigator.clipboard.writeText(message);
             document.getElementById('sendStatus').innerHTML = '<i class="fas fa-check"></i> Message copied!';
+            speakText("Message copied to clipboard");
             setTimeout(() => document.getElementById('sendStatus').innerHTML = '', 2000);
         }
     }
-
+    
     function useTemplate(type) {
         const templates = {
             welcome: "Welcome to NEXUS PRIME XD Defence Division! 🛡️ How can we assist you today?",
@@ -714,56 +769,60 @@
             defence: "⚡ DEFENCE PROTOCOL ACTIVE: Your message has been received. Our team will respond shortly."
         };
         document.getElementById('messageText').value = templates[type] || templates.welcome;
+        speakText(`${type} template loaded.`);
     }
-
+    
     function showSection(section) {
         const dashboard = document.getElementById('dashboardSection');
         const settings = document.getElementById('settingsSection');
         if (section === 'dashboard') {
             dashboard.style.display = 'block';
             settings.style.display = 'none';
+            speakText("Dashboard section activated.");
         } else if (section === 'settings') {
             dashboard.style.display = 'none';
             settings.style.display = 'block';
             loadSettingsToForm();
+            speakText("Settings panel opened.");
+        } else if (section === 'messages') {
+            dashboard.style.display = 'block';
+            settings.style.display = 'none';
+            speakText("Messages section active. Recent conversations displayed.");
         }
     }
-
+    
     function loadSettingsToForm() {
         const savedNumber = localStorage.getItem('whatsappNumber') || '254751833703';
         const savedNotification = localStorage.getItem('notificationPref') || 'all';
-        const savedTheme = localStorage.getItem('themeColor') || 'gold';
-        const savedBackup = localStorage.getItem('backupSchedule') || 'daily';
+        const savedGender = localStorage.getItem('voiceGender') || 'male';
         const savedThreshold = localStorage.getItem('responseThreshold') || '5';
         document.getElementById('settingsWhatsappNumber').value = savedNumber;
         document.getElementById('notificationSetting').value = savedNotification;
-        document.getElementById('themeColor').value = savedTheme;
-        document.getElementById('backupSetting').value = savedBackup;
+        document.getElementById('voiceGender').value = savedGender;
         document.getElementById('responseThreshold').value = savedThreshold;
         document.getElementById('phoneNumber').value = savedNumber;
+        currentVoiceGender = savedGender;
     }
-
+    
     function saveSettings() {
         const newNumber = document.getElementById('settingsWhatsappNumber').value;
         const notification = document.getElementById('notificationSetting').value;
-        const theme = document.getElementById('themeColor').value;
-        const backup = document.getElementById('backupSetting').value;
+        const gender = document.getElementById('voiceGender').value;
         const threshold = document.getElementById('responseThreshold').value;
         
         localStorage.setItem('whatsappNumber', newNumber);
         localStorage.setItem('notificationPref', notification);
-        localStorage.setItem('themeColor', theme);
-        localStorage.setItem('backupSchedule', backup);
+        localStorage.setItem('voiceGender', gender);
         localStorage.setItem('responseThreshold', threshold);
         document.getElementById('phoneNumber').value = newNumber;
+        currentVoiceGender = gender;
         
         document.getElementById('settingsStatus').innerHTML = '<i class="fas fa-check-circle"></i> Settings saved successfully!';
+        speakText("Settings saved. Voice preferences updated.");
         setTimeout(() => document.getElementById('settingsStatus').innerHTML = '', 3000);
-        
-        // Update stats display
         updateStats();
     }
-
+    
     function updateStats() {
         const total = 3247 + Math.floor(Math.random() * 100);
         document.getElementById('totalMessages').innerHTML = total.toLocaleString();
@@ -771,7 +830,7 @@
         document.getElementById('responseRate').innerHTML = 96 + Math.floor(Math.random() * 4) + '<span style="font-size:1rem">%</span>';
         document.getElementById('avgResponse').innerHTML = (1.2 + Math.random() * 0.8).toFixed(1) + '<span style="font-size:1rem">min</span>';
     }
-
+    
     let messageChart;
     function initChart() {
         const ctx = document.getElementById('messageChart').getContext('2d');
@@ -803,8 +862,7 @@
             }
         });
     }
-
-    // Auto refresh simulation
+    
     setInterval(() => {
         if (Math.random() > 0.8) {
             const newMsg = {
@@ -819,16 +877,19 @@
             if (messages.length > 15) messages.pop();
             loadMessages();
             updateStats();
+            speakText("New message received. Check your conversations.");
         }
-    }, 25000);
-
-    // Initialize
+    }, 30000);
+    
+    // Initialize voices
+    if (synth) {
+        synth.onvoiceschanged = () => { console.log("Voices ready"); };
+    }
+    
     loadMessages();
     initChart();
     updateStats();
     loadSettingsToForm();
-    
-    console.log("%c⚡ NEXUS PRIME XD ACTIVE | Owner: +254751833703 | System Ready", "color: #d4af37; font-size: 14px; font-weight: bold;");
 </script>
 </body>
-    </html>
+</html>
